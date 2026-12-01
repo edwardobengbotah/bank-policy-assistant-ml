@@ -47,7 +47,7 @@ def build_prompt(question, results):
             f"{item['text']}"
         )
         context = "".join(extracts)
-        return f"""You are a banking poilicy knowledge assistant.
+        return f"""You are a banking policy knowledge assistant.
         Use only the supplied policy extracts.
         If evidence is insufficient, say exactly:
         I cannot answer this from the supplied policy documents.

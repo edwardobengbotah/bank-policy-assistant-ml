@@ -34,11 +34,6 @@ if st.button("Find answer", type="primary"):
         st.stop()
 
     results = retrieve(question, model, embeddings, chunks, top_k)
-    print("\nQUESTION:", question)
-    print("\nRETRIEVED RESULTS:")
-    for result in results:
-        print(result)
-
     highest = results[0]["similarity"] if results else 0.0
 
     if highest < threshold:

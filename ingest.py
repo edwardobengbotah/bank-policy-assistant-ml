@@ -1,15 +1,10 @@
-print("STARTING INGEST.PY")
-
 from pathlib import Path
 import json
 import re
 import numpy as np
 from pypdf import PdfReader
-print("6 - pypdf imported")
 from rag_utils import STORAGE_DIR, EMBEDDINGS_FILE, CHUNKS_FILE
-print("7 - rag_utils constants imported")
 from rag_utils import load_embedding_model, normalise_rows
-print("8 - rag_utils functions imported")
 
 POLICY_DIR = Path("data/policies")
 CHUNKS_SIZE = 800
@@ -39,8 +34,6 @@ def split_text(text):
     return chunks
 
 def main():
-    print("MAIN FUNCTION STARTED")
-
     pdf_files = sorted(POLICY_DIR.glob("*.pdf"))
     if not pdf_files:
         raise FileNotFoundError("Add PDFs to data/policies.")
@@ -62,9 +55,7 @@ def main():
         if not records:
             raise ValueError("No usable PDF text was extracted.")
 
-        print("Loading embedding model...")
         model = load_embedding_model()
-        print("Embedding model loaded.")
 
         texts = [record["text"] for record in records]
         embeddings = model.encode(
